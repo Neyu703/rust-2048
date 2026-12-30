@@ -1,3 +1,4 @@
+# The game lives in https://github.com/Neyu703/2048 now; this only publishes the redirect.
 name: Deploy to GitHub Pages
 
 on:
@@ -13,25 +14,18 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  site:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Install Rust from rust-toolchain.toml
-        run: rustup toolchain install
-      - run: cargo fmt --all --check
-      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
-      - run: cargo clippy --locked --target wasm32-unknown-unknown -- -D warnings
-      - run: cargo test --locked --workspace
-      - run: cargo xtask build
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: dist
+          path: redirect
 
   deploy:
-    needs: build
+    needs: site
     runs-on: ubuntu-24.04
     permissions:
       pages: write

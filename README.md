@@ -1,9 +1,11 @@
 # rust-2048
 
+> **This repository has moved to [Neyu703/2048](https://github.com/Neyu703/2048/tree/develop/rust),** together with
+> the other two versions and the whole history. Play at https://neyu703.github.io/2048/rust/.
+> The issues stay here to read.
+
 2048 written in Rust, compiled to WebAssembly. The sibling of
 [blood-2048](https://github.com/Neyu703/blood-2048), without any framework.
-
-**Play: https://neyu703.github.io/rust-2048/**
 
 | | Touch | Key |
 |---|---|---|
